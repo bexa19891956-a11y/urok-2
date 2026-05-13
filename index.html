@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREE — Разрабатываем фирменные стили с 2009 года</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #e8e6e2;
+    --text-dark: #2b2b2b;
+    --text-mid: #5a5a5a;
+    --text-light: #8a8a8a;
+    --border: #c5c2bc;
+    --btn-border: #3a3a3a;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'PT Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 48px;
+    background: transparent;
+  }
+
+  .logo-block {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    color: var(--text-dark);
+    line-height: 1;
+    /* Stylized "FREE" with slashed E */
+    position: relative;
+  }
+
+  /* Custom FREE logo using SVG inline */
+  .logo-svg {
+    height: 28px;
+    width: auto;
+  }
+
+  .logo-tagline {
+    font-size: 11px;
+    color: var(--text-mid);
+    line-height: 1.4;
+    max-width: 160px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .phone-btn {
+    border: 1px solid var(--btn-border);
+    border-radius: 50px;
+    padding: 8px 22px;
+    font-size: 13px;
+    color: var(--text-dark);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+  .phone-btn:hover { background: var(--text-dark); color: var(--white); }
+
+  .social-icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .social-icon {
+    width: 32px; height: 32px;
+    border: 1px solid var(--btn-border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: var(--text-dark);
+  }
+  .social-icon:hover { background: var(--text-dark); color: var(--white); }
+  .social-icon svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 48px;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    padding-top: 80px;
+  }
+
+  .hero-title {
+    font-family: 'PT Sans', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: var(--text-mid);
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 14px 34px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-family: 'PT Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 0.2px;
+  }
+
+  .btn-outline {
+    border: 1.5px solid var(--btn-border);
+    background: transparent;
+    color: var(--text-dark);
+  }
+  .btn-outline:hover {
+    background: var(--text-dark);
+    color: var(--white);
+  }
+
+  /* ─── SCALES ILLUSTRATION ─── */
+  .scales-container {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    width: 58%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .scales-scene {
+    position: relative;
+    width: 560px;
+    height: 580px;
+  }
+
+  /* Base of scale */
+  .scale-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 90px;
+  }
+
+  /* Pole */
+  .scale-pole {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 240px;
+    background: linear-gradient(to right, #d5d1ca, #f0ece6, #d5d1ca);
+    border-radius: 5px;
+  }
+
+  /* Beam */
+  .scale-beam {
+    position: absolute;
+    top: 195px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 420px;
+    height: 8px;
+    background: linear-gradient(to bottom, #e0dbd4, #ccc7bf);
+    border-radius: 4px;
+    transform-origin: center;
+  }
+
+  .scale-beam::before,
+  .scale-beam::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px; height: 12px;
+    background: #b8b3ac;
+    border-radius: 50%;
+  }
+  .scale-beam::before { left: -4px; }
+  .scale-beam::after { right: -4px; }
+
+  /* Chains */
+  .chain-left, .chain-right {
+    position: absolute;
+    top: 203px;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #b0aa9f 0px, #b0aa9f 4px,
+      transparent 4px, transparent 7px
+    );
+  }
+  .chain-left { left: 85px; height: 90px; }
+  .chain-right { right: 95px; height: 70px; }
+
+  /* Plates */
+  .plate {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 35%, #e8c97a, #c9a840 60%, #a8872a);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3), inset 0 2px 6px rgba(255,255,255,0.2);
+  }
+
+  .plate-left {
+    width: 130px; height: 22px;
+    bottom: 294px;
+    left: 22px;
+    border-radius: 50%;
+    transform: scaleY(0.4) translateY(30px);
+  }
+
+  .plate-right {
+    width: 130px; height: 22px;
+    bottom: 315px;
+    right: 28px;
+    border-radius: 50%;
+    transform: scaleY(0.4);
+  }
+
+  /* Milk bottle */
+  .milk-bottle {
+    position: absolute;
+    bottom: 308px;
+    left: 38px;
+    width: 88px;
+    height: 220px;
+  }
+
+  .bottle-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Right side items (eggs, flour, bag) */
+  .right-items {
+    position: absolute;
+    bottom: 327px;
+    right: 36px;
+    width: 140px;
+    height: 130px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  /* Flour bag */
+  .flour-bag {
+    width: 72px;
+    height: 110px;
+    background: linear-gradient(135deg, #f5f0e8, #ede8df);
+    border-radius: 6px 6px 4px 4px;
+    position: relative;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+  }
+  .flour-bag::before {
+    content: '';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    width: 30px; height: 16px;
+    background: #ede8df;
+    border-radius: 4px 4px 0 0;
+  }
+  .bag-label {
+    position: absolute;
+    top: 12px; left: 8px; right: 8px;
+    background: #e8e0d0;
+    border-radius: 3px;
+    padding: 4px 3px;
+    text-align: center;
+  }
+  .bag-label-blue {
+    background: #6699cc;
+    color: white;
+    font-size: 6px;
+    font-weight: 700;
+    border-radius: 2px;
+    padding: 2px 3px;
+    margin-bottom: 3px;
+    letter-spacing: 0.3px;
+  }
+  .bag-label-text {
+    font-size: 7px;
+    color: #5a5040;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .bag-label-sub {
+    font-size: 6px;
+    color: #8a7a60;
+    line-height: 1.2;
+  }
+
+  /* Eggs */
+  .eggs-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+
+  .egg {
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(ellipse at 35% 30%, #f5c068, #d4894a 70%, #b8703a);
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.2), inset -2px -2px 6px rgba(0,0,0,0.1);
+  }
+  .egg-large {
+    width: 48px; height: 60px;
+  }
+  .egg-small {
+    width: 38px; height: 48px;
+    margin-left: -8px;
+    align-self: flex-end;
+  }
+
+  /* Scale base SVG-like shapes */
+  .base-foot {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 30px;
+    background: linear-gradient(to bottom, #e0dbd4, #d0cbc4);
+    border-radius: 4px 4px 8px 8px;
+  }
+  .base-mid {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 45px;
+    background: linear-gradient(to bottom, #e8e3dc, #ddd8d0);
+    border-radius: 8px 8px 4px 4px;
+  }
+  .base-top {
+    position: absolute;
+    bottom: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 18px;
+    background: linear-gradient(to bottom, #eeebe6, #e2ddd6);
+    border-radius: 4px;
+  }
+
+  /* Scale pivot (center knob) */
+  .scale-pivot {
+    position: absolute;
+    top: 188px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px; height: 22px;
+    background: radial-gradient(circle at 40% 35%, #f0ece6, #c8c3ba);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 2;
+  }
+
+  /* Subtle background gradient */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(220,215,208,0.6) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Gentle fade animation */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  .hero-title  { animation: fadeInUp 0.7s ease both; }
+  .hero-subtitle { animation: fadeInUp 0.7s 0.15s ease both; }
+  .hero-buttons  { animation: fadeInUp 0.7s 0.3s ease both; }
+  .scales-scene  { animation: fadeIn 1s 0.2s ease both; }
+
+  /* slight tilt on hover for scale beam */
+  .scale-beam {
+    transition: transform 0.6s ease;
+  }
+  .scales-scene:hover .scale-beam {
+    transform: translateX(-50%) rotate(2deg);
+  }
+  .scales-scene:hover .chain-left { height: 70px; }
+  .scales-scene:hover .chain-right { height: 90px; }
+  .scales-scene:hover .plate-left  { bottom: 278px; }
+  .scales-scene:hover .plate-right { bottom: 332px; }
+  .scales-scene:hover .milk-bottle { bottom: 292px; }
+  .scales-scene:hover .right-items { bottom: 346px; }
+
+  .chain-left, .chain-right,
+  .plate-left, .plate-right,
+  .milk-bottle, .right-items {
+    transition: all 0.6s ease;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+    .hero { padding: 0 20px; flex-direction: column; align-items: flex-start; }
+    .hero-title { font-size: 32px; }
+    .scales-container { display: none; }
+    .hero-content { padding-top: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-block">
+    <!-- FREE logo with stylized crossed letters -->
+    <svg class="logo-svg" viewBox="0 0 82 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="22" font-family="'Playfair Display', serif" font-size="26" fill="#2b2b2b" letter-spacing="4">FREE</text>
+      <!-- diagonal slash through middle -->
+      <line x1="1" y1="24" x2="80" y2="4" stroke="#2b2b2b" stroke-width="1.2"/>
+    </svg>
+    <span class="logo-tagline">Разрабатываем фирменные<br>стили с 2009 года</span>
+  </div>
+
+  <div class="header-right">
+    <a href="tel:84951563911" class="phone-btn">8 (495) 156-39-11</a>
+    <div class="social-icons">
+      <!-- VK icon -->
+      <a href="#" class="social-icon" aria-label="VK">
+        <svg viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.491 1.804 2.519 3.509 2.519h3.13c.933 0 1.188-.304.955-.93-.458-1.202-4.402-5.048-4.171-4.795.54-.587 3.608-3.994 3.982-5.302.171-.586-.078-.88-.693-.88h-3.131c-.782 0-1.018.327-1.306 1.055-1.127 2.771-3.06 5.369-3.849 4.738V8.39c0-.795-.247-1.186-1.01-1.186H9.756c-.579 0-.908.359-.908.741 0 .771 1.181.955 1.301 3.086v4.663c0 1.005-.183 1.188-.88 1.188-1.651 0-5.572-5.531-7.893-11.879-.46-1.247-.922-1.799-1.72-1.799H.522C-.366 3.204-.4 3.564-.4 4.063c0 1.297 4.487 12.914 9.39 19.394 4.865 6.43 9.305 6.13 12.172 6.13v-10.593z"/></svg>
+      </a>
+      <!-- Instagram icon -->
+      <a href="#" class="social-icon" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Вам нужен фирменный<br>стиль или ребрендинг?</h1>
+    <p class="hero-subtitle">Разработаем в срок от 10-ти дней</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn btn-outline">Портфолио</a>
+      <a href="#" class="btn btn-outline">Оставить заявку</a>
+    </div>
+  </div>
+
+  <!-- Scales with product packaging -->
+  <div class="scales-container">
+    <div class="scales-scene">
+
+      <!-- Scale base -->
+      <div class="base-foot"></div>
+      <div class="base-mid"></div>
+      <div class="base-top"></div>
+
+      <!-- Pole -->
+      <div class="scale-pole"></div>
+
+      <!-- Pivot -->
+      <div class="scale-pivot"></div>
+
+      <!-- Beam (slightly tilted) -->
+      <div class="scale-beam"></div>
+
+      <!-- Chains -->
+      <div class="chain-left"></div>
+      <div class="chain-right"></div>
+
+      <!-- Left plate -->
+      <div class="plate plate-left"></div>
+
+      <!-- Right plate -->
+      <div class="plate plate-right"></div>
+
+      <!-- MILK BOTTLE (left side) -->
+      <div class="milk-bottle">
+        <svg class="bottle-svg" viewBox="0 0 88 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cap -->
+          <rect x="30" y="0" width="28" height="14" rx="5" fill="#4a9bd4"/>
+          <rect x="28" y="10" width="32" height="8" rx="3" fill="#3a85be"/>
+          <!-- Neck -->
+          <path d="M32 18 Q26 30 22 50 L66 50 Q62 30 56 18 Z" fill="#f0ede8"/>
+          <path d="M32 18 Q26 30 22 50 L66 50 Q62 30 56 18 Z" fill="url(#neckGrad)"/>
+          <!-- Body -->
+          <path d="M18 50 L18 185 Q18 200 44 200 Q70 200 70 185 L70 50 Z" fill="url(#bodyGrad)"/>
+          <!-- Milk content (white inside) -->
+          <path d="M20 52 L20 183 Q20 196 44 196 Q68 196 68 183 L68 52 Z" fill="rgba(255,255,255,0.92)"/>
+          <!-- Shoulder highlight -->
+          <path d="M22 50 L66 50 L68 70 L20 70 Z" fill="rgba(255,255,255,0.15)"/>
+          <!-- Label area -->
+          <rect x="21" y="90" width="46" height="80" rx="3" fill="rgba(255,255,255,0.6)"/>
+          <!-- Label text -->
+          <text x="44" y="112" font-family="'PT Sans', sans-serif" font-size="8" font-weight="700" fill="#3a85be" text-anchor="middle" letter-spacing="0.5">МОЛОКО</text>
+          <text x="44" y="123" font-family="'PT Sans', sans-serif" font-size="6" fill="#3a85be" text-anchor="middle">НЕДАЛЕКО</text>
+          <line x1="25" y1="128" x2="63" y2="128" stroke="#d0ccc6" stroke-width="0.5"/>
+          <text x="44" y="140" font-family="'PT Sans', sans-serif" font-size="5.5" fill="#6a6a6a" text-anchor="middle">ТО САМОЕ</text>
+          <text x="44" y="149" font-family="'PT Sans', sans-serif" font-size="5.5" fill="#6a6a6a" text-anchor="middle">ВОЛОГОДСКОЕ</text>
+          <text x="44" y="158" font-family="'PT Sans', sans-serif" font-size="5.5" fill="#6a6a6a" text-anchor="middle">МОЛОКО</text>
+          <!-- Volume -->
+          <text x="44" y="175" font-family="'PT Sans', sans-serif" font-size="6" fill="#999" text-anchor="middle">0,9 Л</text>
+          <!-- Bottle shine -->
+          <path d="M24 55 Q22 120 24 180" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="neckGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="rgba(0,0,0,0.04)"/>
+              <stop offset="0.3" stop-color="rgba(255,255,255,0.1)"/>
+              <stop offset="1" stop-color="rgba(0,0,0,0.06)"/>
+            </linearGradient>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ddd8d0"/>
+              <stop offset="0.15" stop-color="#f0ede8"/>
+              <stop offset="0.85" stop-color="#e8e3dc"/>
+              <stop offset="1" stop-color="#c8c3ba"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- RIGHT SIDE: flour bag + eggs -->
+      <div class="right-items">
+        <!-- Eggs -->
+        <div class="eggs-group">
+          <div class="egg egg-large"></div>
+          <div class="egg egg-small"></div>
+        </div>
+        <!-- Flour bag -->
+        <div class="flour-bag">
+          <div class="bag-label">
+            <div class="bag-label-blue">АКЦИЯ</div>
+            <div class="bag-label-text">СВЕЖИЕ</div>
+            <div class="bag-label-sub">ПРОДУКТЫ</div>
+          </div>
+          <!-- small milk logo on bag -->
+          <div style="position:absolute;bottom:14px;left:8px;right:8px;text-align:center;">
+            <div style="font-size:5px;color:#6a8aaa;font-weight:700;line-height:1.3;">МОЛОКО</div>
+            <div style="font-size:4px;color:#8a9aaa;line-height:1.2;">НЕДАЛЕКО</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
